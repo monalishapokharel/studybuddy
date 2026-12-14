@@ -70,7 +70,7 @@ $siteBaseUrl = $protocol . '://' . $_SERVER['HTTP_HOST'] . $scriptDir . '/';
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title><?= htmlspecialchars($groupInfo['group_name']) ?> - Group Chat</title>
-  <link rel="stylesheet" href="group_chat.css?v=4" />
+  <link rel="stylesheet" href="study_room.css?v=4" />
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <script src="https://8x8.vc/vpaas-magic-cookie-b305ca886a8e4ab5aeb08d844fb08cf8/external_api.js"></script>
 </head>

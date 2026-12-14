@@ -318,7 +318,7 @@ $stmt->close();
                         <!-- Open group chat -->
                         <a
                             class="open-chat"
-                            href="group_chat.php?group_id=<?= urlencode($group['group_id']) ?>"
+                            href="study_room.php?group_id=<?= urlencode($group['group_id']) ?>"
                         >
                             Open Chat
                         </a>

@@ -91,5 +91,5 @@ unset($_SESSION['pending_invite_code']);
 
 
 // Send the user directly to the group chat
-header("Location: group_chat.php?group_id=" . $group_id);
+header("Location: study_room.php?group_id=" . $group_id);
 exit;

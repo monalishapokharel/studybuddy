@@ -392,9 +392,9 @@ $stmt->close();
 
                     <!--
                         Clicking the group sends its group_id
-                        to group_chat.php through the URL.
+                        to study_room.php through the URL.
                     -->
-                    <a href="group_chat.php?group_id=<?= $g['group_id'] ?>"
+                    <a href="study_room.php?group_id=<?= $g['group_id'] ?>"
                        class="group-list-item">
 
 
@@ -484,7 +484,7 @@ $stmt->close();
                         Clicking an activity takes the user
                         to the related group chat.
                     -->
-                    <a href="group_chat.php?group_id=<?= $a['group_id'] ?>"
+                    <a href="study_room.php?group_id=<?= $a['group_id'] ?>"
                        class="activity-item">
 
 

@@ -56,3 +56,7 @@ See **[DEPLOY.md](DEPLOY.md)** for free hosting (InfinityFree) or Google Cloud R
 
 **Monalisha Pokharel**, Full Stack Developer
 [monalisapokharel60@gmail.com](mailto:monalisapokharel60@gmail.com) · [github.com/dushydushh](https://github.com/dushydushh)
+
+## Hosting note
+
+The group chat page is called `study_room.php` because some free hosts (InfinityFree) block any file with "chat" in its name.
