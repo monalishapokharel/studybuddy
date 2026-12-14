@@ -58,7 +58,9 @@ $currentUserAvatar = !empty($currentUser['avatar']) ? $currentUser['avatar'] : '
 $currentUserName = trim($currentUser['first_name'] . ' ' . $currentUser['last_name']);
 
 // Build a reliable absolute base URL server-side (don't rely on client-side JS to guess it)
-$protocol = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') ? 'https' : 'http';
+$isHttps = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off')
+    || (($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '') === 'https'); // behind a proxy (Cloud Run, hosting CDNs)
+$protocol = $isHttps ? 'https' : 'http';
 $scriptDir = rtrim(str_replace('\\', '/', dirname($_SERVER['SCRIPT_NAME'])), '/');
 $siteBaseUrl = $protocol . '://' . $_SERVER['HTTP_HOST'] . $scriptDir . '/';
 ?>

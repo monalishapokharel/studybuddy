@@ -1,12 +1,10 @@
 # Secrets: never commit
 config.php
 
-# Composer libraries (run composer install)
-vendor/
-
-# User uploads
+# User uploads (keep the folder rules and default avatar)
 uploads/*
 !uploads/.htaccess
+!uploads/default.png
 
 .DS_Store
 Thumbs.db

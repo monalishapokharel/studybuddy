@@ -15,7 +15,7 @@ if (!isset($_SESSION['user_id'])) {
 
 
 // Connect PHP to the login database.
-$con = new mysqli("127.0.0.1:3306", "root", "", "login");
+require_once __DIR__ . '/connect.php';
 
 
 // Check if the database connection failed.

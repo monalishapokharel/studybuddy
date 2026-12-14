@@ -28,7 +28,7 @@ PHP · MySQL / MariaDB · JavaScript · HTML/CSS · Apache (XAMPP) · Google API
 - Uploads checked by size, extension and real file type, renamed by the server, and stored in a folder that cannot run scripts
 - Only group members can read, post to, or upload into a group
 - CSRF tokens and expiring random tokens for email verification and password reset
-- API keys and passwords kept in `config.php`, which is never committed
+- API keys and passwords kept in `config.php` or environment variables, never committed
 
 ## Database
 
@@ -41,12 +41,16 @@ PHP · MySQL / MariaDB · JavaScript · HTML/CSS · Apache (XAMPP) · Google API
    ```
    git clone https://github.com/dushydushh/studybuddy.git login
    ```
-2. Install the PHP libraries: `composer install`
-3. In phpMyAdmin create a database called `login`, then import `database/schema.sql`, and optionally `database/demo_data.sql`.
-4. Copy `config.example.php` to `config.php` and fill in:
-   - your Google OAuth Client ID and Secret (Google Cloud Console → Credentials), with redirect URI `http://localhost/login/google-callback.php`
-   - a Gmail address and App Password, for verification and reset emails
-5. Start Apache and MySQL, then open `http://localhost/login/login.php`.
+2. In phpMyAdmin create a database called `login`, then import `database/schema.sql`, and optionally `database/demo_data.sql`.
+3. Copy `config.example.php` to `config.php` and add your Google OAuth Client ID and Secret.
+   The redirect URI is `http://localhost/login/google-callback.php`.
+4. Start Apache and MySQL, then open `http://localhost/login/`.
+
+The PHP libraries are already in `vendor/` (trimmed to only what the app needs), so no `composer install` is required.
+
+## Put it online
+
+See **[DEPLOY.md](DEPLOY.md)** for free hosting (InfinityFree) or Google Cloud Run + Cloud SQL.
 
 ## Author
 

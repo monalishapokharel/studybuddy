@@ -1,0 +1,9 @@
+.git
+.gitignore
+config.php
+uploads/*
+!uploads/.htaccess
+!uploads/default.png
+Dockerfile
+.dockerignore
+*.md

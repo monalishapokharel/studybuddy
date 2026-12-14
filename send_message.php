@@ -21,7 +21,7 @@ $user_id = $_SESSION['user_id'];
 
 
 // Connect to the database.
-$con = new mysqli("127.0.0.1:3306", "root", "", "login");
+require_once __DIR__ . '/connect.php';
 
 
 // Check if the database connection failed.
