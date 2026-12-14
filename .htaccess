@@ -1,0 +1,5 @@
+# Hide project files that are not web pages
+<FilesMatch "^(composer\.(json|lock)|config\.example\.php|.*\.md|\.gitignore)$">
+    Require all denied
+</FilesMatch>
+Options -Indexes
