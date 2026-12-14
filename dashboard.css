@@ -1,0 +1,475 @@
+
+/* Reset all default spacing and use Poppins font */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+/* Change the background and main text color of the whole page */
+body {
+  background: #f4ede7;
+  color: #3a2417;
+}
+
+/* Keep links using the same text color unless changed later */
+a {
+  color: inherit;
+}
+
+
+/* Header - controls the top navigation bar */
+header {
+  background: #ffffff; /* Change this to change header background */
+  padding: 16px 40px; /* Change this to make header spacing bigger/smaller */
+  display: flex; /* Put logo and navigation in one row */
+  justify-content: space-between; /* Put logo on left and menu on right */
+  align-items: center; /* Align logo and menu vertically */
+
+  /* Keep header fixed at the top while scrolling */
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+
+  /* Keep header above other elements */
+  z-index: 999;
+
+  border-bottom: 1px solid #eee0d3;
+  box-shadow: 0 2px 10px rgba(75, 46, 46, 0.05);
+}
+
+/* StudyBuddy logo */
+header .logo {
+  font-size: 20px; /* Change logo size */
+  font-weight: 700; /* Change logo thickness */
+  color: #964B00; /* Change logo color */
+  letter-spacing: 0.5px; /* Change space between letters */
+}
+
+/* Navigation area */
+header nav {
+  display: flex; /* Put menu links in a row */
+  gap: 6px; /* Change space between menu links */
+  align-items: center;
+}
+
+/* Navigation links */
+header nav a {
+  text-decoration: none; /* Remove underline */
+  color: #6b4a35; /* Change menu text color */
+  padding: 8px 14px; /* Change link size */
+  border-radius: 20px; /* Change roundness of menu buttons */
+  font-size: 14px; /* Change menu text size */
+  font-weight: 500; /* Change menu text thickness */
+  transition: 0.25s ease; /* Makes hover effect smooth */
+}
+
+/* What happens when mouse is placed over a menu link */
+header nav a:hover {
+  background: #faf5f0; /* Change hover background */
+  color: #964B00; /* Change hover text color */
+}
+
+/* Active page link, for example Dashboard */
+header nav a.active {
+  background: #964B00; /* Change active menu background */
+  color: white; /* Change active menu text color */
+  font-weight: 600;
+}
+
+
+/* Main page - controls the overall dashboard width */
+.page {
+  max-width: 1000px; /* Change this to make dashboard wider/narrower */
+  margin: 0 auto; /* Centers the dashboard */
+  padding: 110px 20px 60px; /* Change spacing around dashboard */
+}
+
+
+/* Welcome banner at the top of dashboard */
+.welcome-banner {
+  display: flex; /* Put avatar, text and button in a row */
+  align-items: center; /* Align everything vertically */
+  gap: 20px; /* Space between avatar, text and button */
+
+  background: linear-gradient(120deg, #964B00, #c97b3d);
+  /* Change the colors above to change the welcome banner */
+
+  border-radius: 20px; /* Change roundness of welcome box */
+  padding: 28px 32px; /* Change inside spacing */
+  color: white; /* Text color inside banner */
+  margin-bottom: 24px; /* Space below banner */
+  flex-wrap: wrap; /* Allows content to move to next line on small screens */
+}
+
+/* Avatar area in the welcome banner */
+.welcome-banner > .avatar-wrap {
+  flex: 0 0 auto;
+  min-width: 0;
+  width: auto;
+}
+
+/* User profile image */
+.welcome-avatar {
+  width: 70px; /* Change profile image width */
+  height: 70px; /* Change profile image height */
+  border-radius: 50%; /* Makes image circular */
+  object-fit: cover; /* Keeps image properly fitted */
+  border: 3px solid white; /* Change border size/color */
+  flex-shrink: 0;
+}
+
+/* Welcome heading */
+.welcome-banner h1 {
+  font-size: 22px; /* Change heading size */
+  font-weight: 600; /* Change heading thickness */
+  margin-bottom: 4px;
+}
+
+/* Text below welcome heading */
+.welcome-banner p {
+  font-size: 13px; /* Change paragraph size */
+  opacity: 0.9; /* Change text transparency */
+}
+
+/* Middle text area of welcome banner */
+.welcome-banner > div {
+  flex: 1;
+  min-width: 200px;
+}
+
+/* Prevent Create Group button text from moving to another line */
+.welcome-cta {
+  white-space: nowrap;
+}
+
+
+/* Main white button */
+.btn-primary {
+  display: inline-block;
+  background: white; /* Change main button background */
+  color: #964B00; /* Change button text color */
+  padding: 12px 22px; /* Change button size */
+  border-radius: 24px; /* Change button roundness */
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 13px; /* Change button text size */
+  transition: 0.25s ease;
+}
+
+/* Hover style for main button */
+.btn-primary:hover {
+  background: #f4ede7; /* Change hover background */
+  transform: translateY(-2px); /* Moves button slightly upward */
+}
+
+
+/* Brown buttons used for Create Group and Join Group */
+.btn-secondary {
+  display: inline-block;
+  background: #964B00; /* Change button background */
+  color: white; /* Change button text color */
+  padding: 12px 24px; /* Change button size */
+  border-radius: 24px; /* Change button roundness */
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 13px; /* Change button text size */
+  transition: 0.25s ease;
+}
+
+/* Hover style for brown buttons */
+.btn-secondary:hover {
+  background: #7a3d00; /* Change hover color */
+  transform: translateY(-2px); /* Move button slightly upward */
+}
+
+
+/* Statistics section - Groups Joined, Groups Created, Messages Sent */
+.stats-row {
+  display: grid; /* Use grid layout */
+  grid-template-columns: repeat(3, 1fr); /* Creates 3 equal columns */
+  gap: 16px; /* Space between cards */
+  margin-bottom: 24px;
+}
+
+/* Individual statistics card */
+.stat-card {
+  background: white; /* Change card background */
+  border: 1px solid #eee0d3; /* Change card border */
+  border-radius: 16px; /* Change card roundness */
+  padding: 20px; /* Change inside spacing */
+  text-align: center; /* Center the content */
+  transition: 0.25s ease;
+}
+
+/* Hover effect for statistics cards */
+.stat-card:hover {
+  border-color: #d8b593; /* Change hover border color */
+  transform: translateY(-3px); /* Move card slightly upward */
+}
+
+/* Large number inside statistic card */
+.stat-number {
+  display: block;
+  font-size: 28px; /* Change number size */
+  font-weight: 700; /* Change number thickness */
+  color: #964B00; /* Change number color */
+}
+
+/* Label under statistic number */
+.stat-label {
+  display: block;
+  font-size: 12px; /* Change label size */
+  color: #8a7266; /* Change label color */
+  margin-top: 4px;
+}
+
+
+/* Groups and Recent Activity section */
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr; /* Makes two columns */
+  gap: 20px; /* Space between the two panels */
+  margin-bottom: 24px;
+}
+
+/* White panel around Groups and Recent Activity */
+.panel {
+  background: white; /* Change panel background */
+  border: 1px solid #eee0d3; /* Change panel border */
+  border-radius: 18px; /* Change panel roundness */
+  padding: 22px; /* Change inside spacing */
+}
+
+/* Heading area inside each panel */
+.panel-header {
+  display: flex;
+  justify-content: space-between; /* Put heading and View All apart */
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+/* Panel heading */
+.panel-header h2 {
+  font-size: 16px; /* Change heading size */
+  font-weight: 600;
+  color: #3a2417; /* Change heading color */
+}
+
+/* View all link */
+.panel-link {
+  font-size: 12px; /* Change link size */
+  color: #964B00; /* Change link color */
+  font-weight: 600;
+  text-decoration: none;
+}
+
+/* Underline View All when hovered */
+.panel-link:hover {
+  text-decoration: underline;
+}
+
+/* Message shown when there is no data */
+.empty-state {
+  font-size: 13px;
+  color: #8a7266;
+  padding: 20px 0;
+  text-align: center;
+}
+
+/* Link inside empty message */
+.empty-state a {
+  color: #964B00;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+
+/* Groups list */
+.group-list {
+  display: flex;
+  flex-direction: column; /* Put groups one below another */
+  gap: 10px; /* Space between groups */
+}
+
+/* Each group item */
+.group-list-item {
+  display: flex;
+  align-items: center;
+  gap: 12px; /* Space between icon and group text */
+  text-decoration: none;
+  padding: 10px;
+  border-radius: 12px;
+  transition: background 0.2s ease;
+}
+
+/* Group item hover effect */
+.group-list-item:hover {
+  background: #faf5f0;
+}
+
+/* Icon shown beside each group */
+.group-icon {
+  width: 40px; /* Change icon width */
+  height: 40px; /* Change icon height */
+  border-radius: 12px; /* Change icon roundness */
+  background: #964B00; /* Change icon background */
+  color: white; /* Change icon letter color */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 16px; /* Change icon letter size */
+  flex-shrink: 0;
+}
+
+/* Group name and description area */
+.group-list-info {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+/* Group name */
+.group-list-name {
+  font-size: 14px; /* Change group name size */
+  font-weight: 600;
+  color: #3a2417; /* Change group name color */
+}
+
+/* Group description */
+.group-list-desc {
+  font-size: 12px; /* Change description size */
+  color: #8a7266; /* Change description color */
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+
+/* Recent activity list */
+.activity-list {
+  display: flex;
+  flex-direction: column; /* Put activities one below another */
+  gap: 14px; /* Space between activities */
+}
+
+/* Each recent activity item */
+.activity-item {
+  display: flex;
+  gap: 10px; /* Space between dot and text */
+  text-decoration: none;
+  color: inherit;
+  padding: 8px;
+  border-radius: 10px;
+  transition: background 0.2s ease;
+}
+
+/* Activity hover effect */
+.activity-item:hover {
+  background: #faf5f0;
+}
+
+/* Small dot shown beside each activity */
+.activity-dot {
+  width: 8px; /* Change dot size */
+  height: 8px; /* Change dot size */
+  border-radius: 50%; /* Makes the dot circular */
+  background: #d4a017; /* Change dot color */
+  margin-top: 6px;
+  flex-shrink: 0;
+}
+
+/* Activity text */
+.activity-text {
+  font-size: 13px; /* Change activity text size */
+  color: #3a2417; /* Change activity text color */
+}
+
+/* Message preview under activity */
+.activity-text p {
+  font-size: 12px; /* Change message preview size */
+  color: #8a7266; /* Change message preview color */
+  margin-top: 3px;
+}
+
+
+/* Quick actions at the bottom */
+.quick-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr; /* Makes two action cards */
+  gap: 20px; /* Space between action cards */
+}
+
+/* Create Group and Join Group cards */
+.action-card {
+  background: #faf5f0; /* Change card background */
+  border: 1px dashed #d8b593; /* Change border */
+  border-radius: 18px; /* Change card roundness */
+  padding: 24px; /* Change inside spacing */
+  text-align: center;
+}
+
+/* Quick action heading */
+.action-card h3 {
+  font-size: 16px; /* Change heading size */
+  color: #3a2417; /* Change heading color */
+  margin-bottom: 6px;
+}
+
+/* Quick action description */
+.action-card p {
+  font-size: 13px; /* Change paragraph size */
+  color: #8a7266; /* Change paragraph color */
+  margin-bottom: 16px;
+}
+
+
+/* Footer */
+footer {
+  text-align: center; /* Center footer text */
+  padding: 30px 0; /* Change footer spacing */
+  font-size: 12px; /* Change footer text size */
+  color: #a98a72; /* Change footer text color */
+}
+
+
+/* Mobile view - activates when screen is 750px or smaller */
+@media (max-width: 750px) {
+
+  /* Put statistics cards one below another */
+  .stats-row {
+    grid-template-columns: 1fr;
+  }
+
+  /* Put dashboard panels and quick actions one below another */
+  .dashboard-grid,
+  .quick-actions {
+    grid-template-columns: 1fr;
+  }
+
+  /* Reduce header spacing on smaller screens */
+  header {
+    padding: 14px 20px;
+  }
+
+  /* Reduce space between mobile navigation links */
+  header nav {
+    gap: 2px;
+  }
+
+  /* Make mobile navigation links smaller */
+  header nav a {
+    padding: 6px 10px;
+    font-size: 12px;
+  }
+
+  /* Stack welcome banner items vertically on mobile */
+  .welcome-banner {
+    flex-direction: column;
+    text-align: center;
+  }
+}
+

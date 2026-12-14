@@ -1,0 +1,401 @@
+
+/* Reset = basic page settings */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+/* body = whole page background and main text */
+body {
+  background: #f4ede7; /* Change page background */
+  color: #3a2417; /* Change main text color */
+}
+
+a {
+  color: inherit;
+}
+
+
+/* Header = top navigation */
+header {
+  background: #ffffff; /* Header background */
+  padding: 16px 40px; /* Header spacing */
+  display: flex;
+  justify-content: space-between; /* Logo left, menu right */
+  align-items: center;
+  position: fixed; /* Keep header at top */
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 999;
+  border-bottom: 1px solid #eee0d3;
+  box-shadow: 0 2px 10px rgba(75, 46, 46, 0.05);
+}
+
+/* .logo = StudyBuddy logo */
+header .logo {
+  font-size: 20px; /* Logo size */
+  font-weight: 700;
+  color: #964B00; /* Logo color */
+  letter-spacing: 0.5px;
+}
+
+/* nav = menu area */
+header nav {
+  display: flex; /* Put menu links in a row */
+  gap: 6px; /* Space between menu links */
+  align-items: center;
+  margin: 0;
+}
+
+/* nav a = Dashboard, My Groups, Join Groups, Profile, Logout */
+header nav a {
+  text-decoration: none;
+  color: #6b4a35; /* Menu text color */
+  padding: 8px 14px; /* Menu link size */
+  border-radius: 20px; /* Menu roundness */
+  font-size: 14px; /* Menu text size */
+  font-weight: 500;
+  transition: 0.25s ease;
+}
+
+/* Menu hover */
+header nav a:hover {
+  background: #faf5f0; /* Hover background */
+  color: #964B00; /* Hover text */
+}
+
+/* .active = current page */
+header nav a.active {
+  background: #964B00; /* Active menu background */
+  color: white; /* Active menu text */
+  font-weight: 600;
+}
+
+
+/* Page = main content area */
+.page {
+  max-width: 1000px; /* Change overall page width */
+  margin: 0 auto; /* Center page */
+  padding: 110px 20px 60px; /* Page spacing */
+}
+
+
+/* Page heading = My Groups title and Create Group button */
+.page-header {
+  display: flex;
+  justify-content: space-between; /* Put title and button apart */
+  align-items: center;
+  margin-bottom: 22px;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+/* My Groups heading */
+.page-header h2 {
+  font-size: 26px; /* Change heading size */
+  color: #3a2417; /* Change heading color */
+}
+
+/* Text below My Groups heading */
+.page-subtitle {
+  font-size: 13px; /* Change subtitle size */
+  color: #8a7266; /* Change subtitle color */
+  margin-top: 3px;
+}
+
+
+/* Create Group button */
+.btn-primary {
+  display: inline-block;
+  background: #964B00; /* Button background */
+  color: white; /* Button text */
+  padding: 12px 22px; /* Button size */
+  border-radius: 24px; /* Button roundness */
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 13px; /* Button text size */
+  transition: 0.25s ease;
+  white-space: nowrap;
+}
+
+/* Create Group button hover */
+.btn-primary:hover {
+  background: #7a3d00; /* Hover color */
+  transform: translateY(-2px);
+}
+
+
+/* Search bar */
+.search-form {
+  display: flex; /* Put search input and buttons in a row */
+  align-items: center;
+  gap: 10px; /* Space between search items */
+  margin-bottom: 26px;
+  background: white; /* Search box background */
+  padding: 10px; /* Search box spacing */
+  border-radius: 14px; /* Search box roundness */
+  border: 1px solid #eee0d3;
+  flex-wrap: wrap;
+}
+
+/* Search input */
+.search-form input[type="text"] {
+  flex: 1; /* Input uses available space */
+  min-width: 200px;
+  padding: 12px 16px; /* Input size */
+  font-size: 14px; /* Input text size */
+  border: 1.5px solid #eee0d3;
+  border-radius: 10px; /* Input roundness */
+  outline: none;
+  background: #faf5f0; /* Input background */
+  color: #3a2417; /* Input text */
+  font-family: 'Poppins', sans-serif;
+  transition: border-color 0.2s ease;
+}
+
+/* Search placeholder */
+.search-form input[type="text"]::placeholder {
+  color: #b8a191; /* Placeholder color */
+}
+
+/* Search input when clicked */
+.search-form input[type="text"]:focus {
+  border-color: #964B00; /* Focus border */
+}
+
+
+/* Search button */
+.search-btn {
+  background: #964B00; /* Search button background */
+  color: white; /* Search button text */
+  border: none;
+  padding: 12px 22px; /* Button size */
+  font-size: 13px;
+  font-weight: 600;
+  border-radius: 10px; /* Button roundness */
+  cursor: pointer;
+  transition: 0.25s ease;
+}
+
+/* Search button hover */
+.search-btn:hover {
+  background: #7a3d00; /* Hover color */
+}
+
+
+/* Clear search link */
+.clear-search {
+  font-size: 13px; /* Link text size */
+  color: #964B00; /* Link color */
+  text-decoration: none;
+  font-weight: 600;
+  padding: 8px 12px;
+  border-radius: 8px;
+  transition: background 0.2s ease;
+  white-space: nowrap;
+}
+
+/* Clear search hover */
+.clear-search:hover {
+  background: #f4ede7; /* Hover background */
+}
+
+
+/* Group cards layout */
+.groups-grid {
+  display: grid;
+
+  /* Automatically fit group cards based on screen width */
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+
+  gap: 18px; /* Space between cards */
+}
+
+
+/* Individual group card */
+.group-box {
+  position: relative;
+  background: white; /* Card background */
+  border: 1px solid #eee0d3; /* Card border */
+  border-radius: 16px; /* Card roundness */
+  padding: 22px; /* Space inside card */
+  transition: 0.25s ease;
+}
+
+
+/* Group card hover */
+.group-box:hover {
+  border-color: #d8b593;
+  transform: translateY(-4px);
+  box-shadow: 0 10px 24px rgba(75, 46, 46, 0.12);
+}
+
+
+/* Group icon */
+.group-icon {
+  width: 42px; /* Icon width */
+  height: 42px; /* Icon height */
+  border-radius: 12px; /* Icon roundness */
+  background: #964B00; /* Icon background */
+  color: white; /* Icon text color */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 17px; /* Icon text size */
+  margin-bottom: 12px;
+}
+
+
+/* Group name */
+.group-box h3 {
+  font-size: 17px; /* Group name size */
+  color: #3a2417; /* Group name color */
+  margin-bottom: 8px;
+}
+
+
+/* Group description */
+.group-desc {
+  font-size: 13px; /* Description size */
+  color: #6b4a35; /* Description color */
+  line-height: 1.4; /* Space between lines */
+  margin-bottom: 8px;
+}
+
+
+/* Group creator */
+.group-creator {
+  font-size: 12px; /* Creator text size */
+  color: #8a7266; /* Creator text color */
+  margin-bottom: 14px;
+}
+
+
+/* Buttons inside group card */
+.group-actions {
+  display: flex; /* Put buttons in a row */
+  align-items: center;
+  gap: 10px; /* Space between buttons */
+  flex-wrap: wrap;
+}
+
+
+/* Open Chat button */
+.group-box a.open-chat {
+  display: inline-block;
+  padding: 9px 16px; /* Button size */
+  background-color: #964B00; /* Button background */
+  color: white; /* Button text */
+  text-decoration: none;
+  border-radius: 20px; /* Button roundness */
+  font-weight: 600;
+  font-size: 13px;
+  transition: background 0.25s ease;
+}
+
+
+/* Open Chat button hover */
+.group-box a.open-chat:hover {
+  background-color: #7a3d00; /* Hover color */
+}
+
+
+/* Delete form */
+.group-box form {
+  display: inline-block;
+  margin: 0;
+}
+
+
+/* Delete button */
+.group-box button.delete-btn {
+  background: #fdecea; /* Delete button background */
+  color: #c62828; /* Delete button text */
+  border: 1.5px solid #f5c6c6; /* Delete button border */
+  padding: 9px 16px; /* Button size */
+  border-radius: 20px; /* Button roundness */
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 13px;
+  transition: 0.25s ease;
+}
+
+
+/* Delete button hover */
+.group-box button.delete-btn:hover {
+  background: #c62828; /* Hover background */
+  color: white; /* Hover text */
+  border-color: #c62828;
+}
+
+
+/* Error message */
+.error-message {
+  background: #fdecea; /* Error background */
+  border: 1px solid #f5c6c6; /* Error border */
+  color: #c62828; /* Error text */
+  padding: 12px 16px; /* Error spacing */
+  border-radius: 10px; /* Error roundness */
+  margin-bottom: 20px;
+  font-size: 13px;
+  font-weight: 600;
+  text-align: center;
+}
+
+
+/* Message shown when there are no groups */
+.no-groups {
+  text-align: center;
+  color: #8a7266;
+  font-size: 14px; /* Message text size */
+  padding: 50px 20px; /* Message spacing */
+  background: white; /* Message background */
+  border: 1px dashed #d8b593;
+  border-radius: 16px; /* Message roundness */
+}
+
+
+/* Link inside no-groups message */
+.no-groups a {
+  color: #964B00; /* Link color */
+  font-weight: 600;
+  text-decoration: none;
+}
+
+
+/* No-groups link hover */
+.no-groups a:hover {
+  text-decoration: underline;
+}
+
+
+/* Mobile view */
+@media (max-width: 750px) {
+
+  /* Smaller header on mobile */
+  header {
+    padding: 14px 20px;
+  }
+
+  /* Smaller navigation spacing */
+  header nav {
+    gap: 2px;
+  }
+
+  /* Smaller navigation links */
+  header nav a {
+    padding: 6px 10px;
+    font-size: 12px;
+  }
+
+  /* Stack heading and button on mobile */
+  .page-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+

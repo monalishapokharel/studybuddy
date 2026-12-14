@@ -1,0 +1,12 @@
+# Secrets: never commit
+config.php
+
+# Composer libraries (run composer install)
+vendor/
+
+# User uploads
+uploads/*
+!uploads/.htaccess
+
+.DS_Store
+Thumbs.db

@@ -1,0 +1,1073 @@
+/* Reset = basic settings for the whole page */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+/* Whole page background */
+html,
+body {
+  height: 100%;
+  background: #f4ede7;
+}
+
+/* Main chat layout = sidebar + chat area */
+.chat-app {
+  display: flex;
+  height: 100vh;
+  max-height: 100vh;
+  overflow: hidden; /* Stops any child from pushing the page past the viewport */
+}
+
+
+/* Sidebar = left side with group and members */
+.sidebar {
+  width: 300px; /* Change sidebar width */
+  min-width: 260px; /* Smallest sidebar width */
+  background: #ffffff; /* Sidebar background */
+  border-right: 1px solid #eee0d3;
+  display: flex;
+  flex-direction: column;
+  padding: 20px; /* Sidebar inside spacing */
+  overflow-y: auto; /* Allows sidebar scrolling */
+  flex-shrink: 0; /* Stops the sidebar from being squeezed below its min-width */
+}
+
+
+/* Sidebar header = back button + group name + settings */
+.sidebar-header {
+  display: flex;
+  align-items: center;
+  gap: 12px; /* Space between items */
+  margin-bottom: 16px;
+}
+
+
+/* Back button */
+.back-icon {
+  text-decoration: none;
+  font-size: 20px; /* Arrow size */
+  color: white; /* Arrow color */
+  background: #964B00; /* Button background */
+  border: 1px solid #eee0d3;
+  width: 36px; /* Button width */
+  height: 36px; /* Button height */
+  border-radius: 50%; /* Makes button circular */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: 0.2s ease;
+  flex-shrink: 0;
+}
+
+/* Back button hover */
+.back-icon:hover {
+  background: #964B00;
+  transform: translateY(-2px);
+}
+
+
+/* Group name */
+.group-title h2 {
+  font-size: 17px; /* Group name size */
+  color: #3a2417; /* Group name color */
+  font-weight: 600;
+  word-break: break-word;
+}
+
+
+/* Group information row */
+.group-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px; /* Space between member count and privacy */
+  margin-top: 4px;
+}
+
+
+/* Group description text */
+.group-title p {
+  font-size: 12px;
+  color: #8a7266;
+  margin-top: 2px;
+}
+
+
+/* Number of members */
+.member-count {
+  font-size: 12px;
+  color: #964B00; /* Member count color */
+}
+
+
+/* Settings button */
+.settings-gear-btn {
+  background: #964B00; /* Settings button background */
+  color: white;
+  border: 1px solid #eee0d3;
+  border-radius: 50%;
+  width: 34px; /* Button width */
+  height: 34px; /* Button height */
+  font-size: 15px; /* Gear size */
+  cursor: pointer;
+  flex-shrink: 0;
+  margin-left: auto;
+  transition: 0.2s ease;
+}
+
+/* Settings button hover */
+.settings-gear-btn:hover {
+  background: #964B00;
+  transform: translateY(-2px);
+}
+
+
+/* Group description box */
+.group-desc {
+  font-size: 13px; /* Description text size */
+  color: white; /* Description text color */
+  background: #964B00; /* Description background */
+  border: 1px solid #eee0d3;
+  padding: 10px 12px; /* Inside spacing */
+  border-radius: 10px; /* Box roundness */
+  margin-bottom: 16px;
+  line-height: 1.4;
+}
+
+
+/* Video Call and Files buttons */
+.action-row {
+  display: flex; /* Put buttons in one row */
+  gap: 8px; /* Space between buttons */
+  margin-bottom: 20px;
+}
+
+
+/* Video Call / Files button */
+.action-btn {
+  flex: 1; /* Both buttons take equal space */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 10px 8px; /* Button size */
+  border: 1px solid #eee0d3;
+  border-radius: 10px; /* Button roundness */
+  background: #964B00; /* Button background */
+  color: white; /* Button text */
+  font-weight: 600;
+  font-size: 12px; /* Button text size */
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+/* Action button hover */
+.action-btn:hover {
+  background: #964B00;
+  color: white;
+  border-color: #964B00;
+}
+
+
+/* Video and file icons */
+.action-icon {
+  font-size: 15px;
+}
+
+
+/* Public / Private label */
+.privacy-chip {
+  display: inline-block;
+  font-size: 10px; /* Label size */
+  font-weight: 600;
+  padding: 2px 9px; /* Label spacing */
+  border-radius: 12px;
+  background: #964B00; /* Label background */
+  color: white;
+  border: 1px solid #eee0d3;
+}
+
+
+/* Settings row = privacy setting */
+.settings-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+
+/* Settings text */
+.settings-row-text {
+  display: flex;
+  flex-direction: column;
+}
+
+
+/* Settings title */
+.settings-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: #964B00; /* Settings title color */
+}
+
+
+/* Settings current value */
+.settings-sub {
+  font-size: 12px;
+  color: #964B00; /* Privacy value color */
+  margin-top: 2px;
+}
+
+
+/* Settings help text */
+.settings-hint {
+  font-size: 12px;
+  color: #964B00;
+  margin-bottom: 10px;
+}
+
+
+/* Settings content */
+.settings-block {
+  display: flex;
+  flex-direction: column;
+}
+
+
+/* Line inside modal */
+.modal-divider {
+  border: none;
+  border-top: 1px solid #eee0d3;
+  margin: 16px 0;
+}
+
+
+/* Leave Group button */
+.leave-btn {
+  width: 100%; /* Full width */
+  padding: 10px; /* Button size */
+  border: 1px solid #f0d5d0;
+  border-radius: 10px; /* Button roundness */
+  background: #964B00; /* Button background */
+  font-weight: 600;
+  font-size: 12px;
+  cursor: pointer;
+  transition: 0.2s ease;
+  margin-top: 16px;
+  color: white;
+}
+
+
+/* Leave button hover */
+.leave-btn:hover {
+  background: #964B00;
+  color: white;
+  border-color: #964B00;
+}
+
+
+/* Privacy toggle switch */
+.switch {
+  position: relative;
+  display: inline-block;
+  width: 40px; /* Switch width */
+  height: 22px; /* Switch height */
+  flex-shrink: 0;
+}
+
+
+/* Hide the real checkbox */
+.switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+
+/* Toggle background */
+.slider {
+  position: absolute;
+  cursor: pointer;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: #eee0d3; /* Off color */
+  transition: 0.3s;
+  border-radius: 22px;
+}
+
+
+/* White circle inside toggle */
+.slider:before {
+  position: absolute;
+  content: "";
+  height: 16px; /* Circle size */
+  width: 16px;
+  left: 3px;
+  bottom: 3px;
+  background-color: white;
+  transition: 0.3s;
+  border-radius: 50%;
+}
+
+
+/* Toggle color when checked */
+.switch input:checked + .slider {
+  background-color: #964B00;
+}
+
+
+/* Move toggle circle when checked */
+.switch input:checked + .slider:before {
+  transform: translateX(18px);
+}
+
+
+/* Members section */
+.members-section {
+  margin-bottom: 16px;
+}
+
+
+/* Members heading */
+.members-section h3 {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: #964B00; /* Heading color */
+  margin-bottom: 12px;
+}
+
+
+/* List of members */
+.members-list {
+  display: flex;
+  flex-direction: column; /* Members appear vertically */
+  gap: 10px; /* Space between members */
+}
+
+
+/* One member row */
+.member-item {
+  display: flex;
+  align-items: center;
+  gap: 10px; /* Space between avatar and details */
+  padding: 6px;
+  border-radius: 10px;
+  transition: background 0.2s ease;
+  position: relative;
+}
+
+
+/* Member hover */
+.member-item:hover {
+  background: #faf5f0;
+}
+
+
+/* Member profile picture */
+.member-avatar {
+  width: 38px; /* Avatar width */
+  height: 38px; /* Avatar height */
+  border-radius: 50%; /* Circular avatar */
+  object-fit: cover;
+  border: 2px solid #eee0d3;
+  flex-shrink: 0;
+}
+
+
+/* Member name and nickname */
+.member-info {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+
+/* Name + admin badge */
+.member-name-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+
+/* Member name */
+.member-name {
+  font-size: 13px; /* Name size */
+  font-weight: 500;
+  color: #3a2417; /* Name color */
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+}
+
+
+/* Member nickname */
+.member-nickname {
+  font-size: 11px;
+  color: #a98a72;
+}
+
+
+/* Admin label */
+.admin-badge {
+  display: inline-block;
+  font-size: 10px;
+  font-weight: 700;
+  background: #964B00; /* Admin badge background */
+  color: white;
+  padding: 1px 6px;
+  border-radius: 8px;
+  flex-shrink: 0;
+}
+
+
+/* Three-dot member menu */
+.member-menu-wrap {
+  position: relative;
+  margin-left: auto;
+  flex-shrink: 0;
+}
+
+
+/* Three-dot button */
+.member-menu-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 16px; /* Dot size */
+  color: #964B00; /* Dot color */
+  padding: 4px 8px;
+  border-radius: 6px;
+}
+
+
+/* Three-dot hover */
+.member-menu-btn:hover {
+  background: #b8a191;
+}
+
+
+/* Member dropdown menu */
+.member-menu {
+  display: none;
+  flex-direction: column;
+  position: absolute;
+  right: 0;
+  top: 28px;
+  background: white; /* Menu background */
+  border: 1px solid #eee0d3;
+  border-radius: 8px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+  min-width: 160px; /* Menu width */
+  z-index: 50;
+  overflow: hidden;
+}
+
+
+/* Show member menu */
+.member-menu.open {
+  display: flex;
+}
+
+
+/* Buttons inside member menu */
+.member-menu button {
+  background: none;
+  border: none;
+  text-align: left;
+  padding: 10px 14px; /* Menu button spacing */
+  font-size: 12px;
+  color: #964B00; /* Menu text color */
+  cursor: pointer;
+}
+
+
+/* Member menu hover */
+.member-menu button:hover {
+  background: #b8a191;
+}
+
+
+/* Remove member button */
+.member-menu button.danger {
+  color: #c0392b; /* Danger text color */
+}
+
+
+/* Main chat area */
+.chat-main {
+  flex: 1; /* Takes remaining screen space */
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0; /* Lets chat-box shrink/scroll instead of pushing the composer off-screen */
+}
+
+
+/* Message area */
+.chat-box {
+  flex: 1; /* Takes available vertical space */
+  overflow-y: auto; /* Allows scrolling through messages */
+  padding: 24px 30px; /* Message area spacing */
+  display: flex;
+  flex-direction: column;
+  gap: 4px; /* Space between messages */
+  min-height: 0; /* Required alongside flex:1 so it actually scrolls instead of growing */
+}
+
+
+/* Message row */
+.message-row {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  max-width: 70%; /* Change maximum message width */
+  margin-bottom: 4px;
+}
+
+
+/* Messages from other users */
+.message-row.other {
+  align-self: flex-start; /* Keep on left */
+}
+
+
+/* Messages from current user */
+.message-row.own {
+  align-self: flex-end; /* Keep on right */
+  flex-direction: row-reverse;
+}
+
+
+/* Message avatar */
+.msg-avatar {
+  width: 32px; /* Avatar width */
+  height: 32px; /* Avatar height */
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+
+/* Empty space where avatar would be */
+.msg-avatar-spacer {
+  width: 32px;
+  flex-shrink: 0;
+}
+
+
+/* Message content */
+.msg-content {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+
+/* Align own message information to the right */
+.message-row.own .msg-content {
+  align-items: flex-end;
+}
+
+
+/* Sender name above message */
+.msg-sender {
+  font-size: 11px; /* Sender name size */
+  font-weight: 600;
+  color: #8a7266;
+  margin-bottom: 3px;
+  margin-left: 4px;
+}
+
+
+/* Message bubble */
+.msg-bubble {
+  padding: 10px 14px; /* Bubble size */
+  border-radius: 16px; /* Bubble roundness */
+  font-size: 14px; /* Message text size */
+  line-height: 1.4; /* Space between text lines */
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+}
+
+
+/* Message received from another user */
+.message-row.other .msg-bubble {
+  background: #ffffff; /* Other message background */
+  color: #3a2417; /* Other message text */
+  border: 1px solid #eee0d3;
+  border-bottom-left-radius: 4px;
+}
+
+
+/* Message sent by current user */
+.message-row.own .msg-bubble {
+  background: #964B00; /* Own message background */
+  color: white; /* Own message text */
+  border-bottom-right-radius: 4px;
+}
+
+
+/* Links inside messages */
+.msg-bubble a {
+  color: inherit;
+  text-decoration: underline;
+}
+
+
+/* Message time */
+.msg-time {
+  font-size: 10px; /* Time text size */
+  color: #b8a191;
+  margin-top: 3px;
+  margin-left: 4px;
+}
+
+
+/* Time alignment for own messages */
+.message-row.own .msg-time {
+  margin-left: 0;
+  margin-right: 4px;
+}
+
+
+/* File upload bar */
+.upload-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 20px; /* Upload bar spacing */
+  background: #faf5f0; /* Upload bar background */
+  border-top: 1px solid #eee0d3;
+  flex-shrink: 0; /* Keeps this bar from being compressed when space is tight */
+}
+
+
+/* File attachment button */
+.file-label {
+  cursor: pointer;
+  font-size: 18px; /* Icon size */
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: #964B00; /* Button background */
+  color: white;
+  border: 1px solid #eee0d3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s ease;
+  flex-shrink: 0;
+}
+
+
+/* File button hover */
+.file-label:hover {
+  background: #964B00;
+  transform: translateY(-2px);
+}
+
+
+/* Selected file name */
+.file-name-preview {
+  font-size: 12px;
+  color: #6b4a35;
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+
+/* Upload button */
+.upload-btn {
+  padding: 6px 16px; /* Button size */
+  font-size: 12px;
+  border: none;
+  border-radius: 20px;
+  background: #964B00; /* Button background */
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s ease;
+  flex-shrink: 0;
+}
+
+
+/* Upload button hover */
+.upload-btn:hover {
+  background: #964B00;
+  transform: translateY(-2px);
+}
+
+
+/* Message composer */
+.composer {
+  display: flex;
+  align-items: center;
+  gap: 12px; /* Space between avatar, input and button */
+  padding: 14px 20px; /* Composer spacing */
+  background: white; /* Composer background */
+  border-top: 1px solid #eee0d3;
+  flex-shrink: 0; /* Keeps the composer pinned at full size, never squeezed out */
+}
+
+
+/* Current user's avatar */
+.composer-avatar {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid #eee0d3;
+  flex-shrink: 0;
+}
+
+
+/* Message input */
+.composer input {
+  flex: 1; /* Input uses remaining space */
+  min-width: 0; /* Lets it shrink instead of overflowing on narrow widths */
+  padding: 12px 16px; /* Input size */
+  border: 1.5px solid #eee0d3;
+  border-radius: 24px; /* Rounded input */
+  outline: none;
+  font-size: 14px; /* Input text size */
+  font-family: 'Poppins', sans-serif;
+  background: #faf5f0; /* Input background */
+  transition: border-color 0.2s ease;
+}
+
+
+/* Message input when selected */
+.composer input:focus {
+  border-color: #964B00; /* Focus border */
+}
+
+
+/* Send button */
+.send-btn {
+  padding: 11px 22px; /* Button size */
+  background: #964B00; /* Button background */
+  color: white; /* Button text */
+  border: none;
+  border-radius: 24px; /* Button roundness */
+  font-weight: 600;
+  font-size: 13px;
+  cursor: pointer;
+  transition: background 0.2s ease;
+  flex-shrink: 0;
+}
+
+
+/* Send button hover */
+.send-btn:hover {
+  background: #7a3d00; /* Hover color */
+}
+
+
+/* Video call popup */
+.video-modal {
+  display: none; /* Hidden until Video Call is clicked */
+  position: fixed;
+  top: 5%; /* Distance from top */
+  left: 5%; /* Distance from left */
+  width: 90%; /* Modal width */
+  height: 90%; /* Modal height */
+  background: #fff; /* Modal background */
+  border-radius: 16px;
+  box-shadow: 0 0 40px rgba(0, 0, 0, 0.5);
+  z-index: 9999;
+}
+
+
+/* Close button for video call */
+.video-close-btn {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 10000;
+  padding: 8px 16px;
+  border: none;
+  border-radius: 20px;
+  background: #964B00; /* Button background */
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+
+/* Area where Jitsi video appears */
+.jaas-container {
+  width: 100%; /* Full modal width */
+  height: 100%; /* Full modal height */
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+
+/* Popup background for settings and files */
+.modal-overlay {
+  display: none; /* Hidden until opened */
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.4); /* Dark transparent background */
+  z-index: 10000;
+  align-items: center;
+  justify-content: center;
+}
+
+
+/* Settings/files popup box */
+.modal-box {
+  background: white; /* Popup background */
+  border-radius: 16px;
+  padding: 24px; /* Popup spacing */
+  width: 90%; /* Popup width */
+  max-width: 420px; /* Maximum popup width */
+  max-height: 80vh; /* Maximum popup height */
+  overflow-y: auto;
+  position: relative;
+}
+
+
+/* Close button in popup */
+.modal-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  background: none;
+  border: none;
+  font-size: 16px; /* Button size */
+  cursor: pointer;
+  color: #a98a72; /* Button color */
+}
+
+
+/* Popup heading */
+.modal-box h3 {
+  margin-bottom: 12px;
+  color: #3a2417; /* Heading color */
+}
+
+
+/* Paragraph inside popup */
+.modal-box > p {
+  font-size: 13px;
+  color: #6b4a35;
+  margin-bottom: 12px;
+}
+
+
+/* Invite link row */
+.invite-link-row {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+
+/* Invite link input */
+.invite-link-row input {
+  flex: 1; /* Input uses available space */
+  padding: 10px;
+  border: 1px solid #eee0d3;
+  border-radius: 8px;
+  font-size: 12px;
+  background: #faf5f0;
+  color: #3a2417;
+}
+
+
+/* Copy invite link button */
+.invite-link-row button {
+  padding: 10px 16px;
+  border: none;
+  border-radius: 8px;
+  background: #964B00; /* Button background */
+  color: white;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+
+/* Copy button hover */
+.invite-link-row button:hover {
+  background: #7a3d00;
+}
+
+
+/* Generate new invite button */
+.regen-btn {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #eee0d3;
+  border-radius: 8px;
+  background: #faf5f0; /* Button background */
+  color: #6b4a35;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+
+/* Generate button hover */
+.regen-btn:hover {
+  background: #eee0d3;
+}
+
+
+/* Invite information text */
+.invite-note {
+  font-size: 11px;
+  color: #a98a72;
+  line-height: 1.4;
+  margin-bottom: 0 !important;
+}
+
+
+/* Shared files list */
+.files-list {
+  display: flex;
+  flex-direction: column; /* Files appear vertically */
+  gap: 10px;
+}
+
+
+/* One shared file */
+.file-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px;
+  border: 1px solid #eee0d3;
+  border-radius: 10px;
+}
+
+
+/* File icon */
+.file-icon {
+  font-size: 20px; /* Icon size */
+  flex-shrink: 0;
+}
+
+
+/* File information */
+.file-meta {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+
+/* File name link */
+.file-meta a {
+  font-size: 13px;
+  color: #3a2417; /* File name color */
+  font-weight: 500;
+  word-break: break-all;
+  text-decoration: none;
+}
+
+
+/* File name hover */
+.file-meta a:hover {
+  text-decoration: underline;
+}
+
+
+/* File sender and time */
+.file-sub {
+  font-size: 11px;
+  color: #a98a72;
+  margin-top: 2px;
+}
+
+
+/* Message when no files exist */
+.files-empty {
+  font-size: 13px;
+  color: #a98a72;
+  text-align: center;
+  padding: 20px 0;
+}
+
+
+/* Tablet / narrow-desktop: shrink the sidebar instead of leaving it stuck at full size */
+@media (max-width: 1100px) and (min-width: 801px) {
+
+  .sidebar {
+    width: 220px;
+    min-width: 200px;
+    padding: 14px;
+  }
+
+  .group-title h2 {
+    font-size: 15px;
+  }
+
+  .action-row {
+    gap: 6px;
+  }
+
+  .action-btn {
+    font-size: 11px;
+    padding: 8px 6px;
+  }
+
+  .member-avatar {
+    width: 32px;
+    height: 32px;
+  }
+
+  .message-row {
+    max-width: 80%;
+  }
+
+  .chat-box {
+    padding: 18px 20px;
+  }
+}
+
+
+/* Mobile view */
+@media (max-width: 800px) {
+
+  /* Put sidebar above chat on smaller screens */
+  .chat-app {
+    flex-direction: column;
+    overflow: auto; /* Allow the stacked layout to scroll as a whole */
+  }
+
+  /* Make sidebar full width */
+  .sidebar {
+    width: 100%;
+    max-height: 260px;
+    border-right: none;
+    border-bottom: 1px solid #eee0d3;
+    flex-shrink: 0;
+  }
+
+  .chat-main {
+    min-height: 0;
+  }
+
+  /* Allow message bubbles to use more width */
+  .message-row {
+    max-width: 85%;
+  }
+}

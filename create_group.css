@@ -1,0 +1,372 @@
+
+/* Reset = removes default spacing from the browser */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+/* body = controls the whole page background and main text */
+body {
+  background: #f4ede7;
+  color: #3a2417;
+}
+
+/* a = controls all links */
+a {
+  color: inherit;
+}
+
+
+/* Header = top navigation bar */
+header {
+  background: #ffffff; /* Header background */
+  padding: 16px 40px; /* Header spacing */
+  display: flex; /* Put logo and menu in one row */
+  justify-content: space-between; /* Logo left, menu right */
+  align-items: center; /* Align items vertically */
+  position: fixed; /* Keep header at top */
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 999;
+  border-bottom: 1px solid #eee0d3;
+  box-shadow: 0 2px 10px rgba(75, 46, 46, 0.05);
+}
+
+/* .logo = StudyBuddy logo */
+header .logo {
+  font-size: 20px; /* Logo size */
+  font-weight: 700; /* Logo thickness */
+  color: #964B00; /* Logo color */
+  letter-spacing: 0.5px; /* Space between letters */
+}
+
+/* header nav = menu area */
+header nav {
+  display: flex; /* Put menu links in a row */
+  gap: 6px; /* Space between menu links */
+  align-items: center;
+  margin: 0;
+}
+
+/* header nav a = Dashboard, My Groups, Join Groups, Profile, Logout */
+header nav a {
+  text-decoration: none; /* Remove underline */
+  color: #6b4a35; /* Menu text color */
+  padding: 8px 14px; /* Menu size */
+  border-radius: 20px; /* Menu roundness */
+  font-size: 14px; /* Menu text size */
+  font-weight: 500;
+  transition: 0.25s ease;
+}
+
+/* header nav a:hover = when mouse is over a menu link */
+header nav a:hover {
+  background: #faf5f0; /* Hover background */
+  color: #964B00; /* Hover text color */
+}
+
+/* .active = menu item for the current page */
+header nav a.active {
+  background: #964B00; /* Active menu background */
+  color: white; /* Active menu text */
+  font-weight: 600;
+}
+
+
+/* .page = controls the whole page width and spacing */
+.page {
+  max-width: 1000px; /* Overall page width */
+  margin: 0 auto; /* Center the page */
+  padding: 110px 20px 60px; /* Space around the page */
+}
+
+/* .page-narrow = makes the create-group page narrower */
+.page-narrow {
+  max-width: 640px; /* Create-group form width */
+}
+
+/* .page-header = title and back button area */
+.page-header {
+  display: flex; /* Put title and button in a row */
+  justify-content: space-between; /* Put them apart */
+  align-items: center;
+  margin-bottom: 22px; /* Space below heading */
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+/* .page-header h2 = Create a New Group title */
+.page-header h2 {
+  font-size: 26px; /* Title size */
+  color: #3a2417; /* Title color */
+}
+
+/* .page-subtitle = text below the main title */
+.page-subtitle {
+  font-size: 13px; /* Subtitle size */
+  color: #8a7266; /* Subtitle color */
+  margin-top: 3px;
+}
+
+
+/* Buttons */
+
+/* .btn-primary = main Create Group button */
+.btn-primary {
+  display: inline-block;
+  background: #964B00; /* Main button background */
+  color: white; /* Button text color */
+  padding: 12px 22px; /* Button size */
+  border-radius: 24px; /* Button roundness */
+  border: none;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 13px; /* Button text size */
+  cursor: pointer;
+  transition: 0.25s ease;
+  white-space: nowrap;
+}
+
+/* .btn-primary:hover = Create Group button hover */
+.btn-primary:hover {
+  background: #7a3d00; /* Hover color */
+  transform: translateY(-2px); /* Move button slightly up */
+}
+
+/* .btn-block = makes Create Group button full width */
+.btn-block {
+  width: 100%; /* Full width button */
+  text-align: center;
+  margin-top: 8px;
+  font-size: 14px;
+  padding: 13px 22px;
+}
+
+/* .btn-secondary = Back to Dashboard button */
+.btn-secondary {
+  display: inline-block;
+  background: #964B00; /* Button background */
+  color: white; /* Button text */
+  padding: 12px 22px; /* Button size */
+  border-radius: 24px; /* Button roundness */
+  border: none;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 13px;
+  cursor: pointer;
+  transition: 0.25s ease;
+  white-space: nowrap;
+}
+
+/* .btn-secondary:hover = Back button hover */
+.btn-secondary:hover {
+  background: #7a3d00; /* Hover color */
+  transform: translateY(-2px);
+}
+
+
+/* .error-message = error box shown when form validation fails */
+.error-message {
+  background: #fdeceb; /* Error box background */
+  border: 1px solid #f0b4ac; /* Error box border */
+  color: #a13d2e; /* Error text color */
+  padding: 14px 18px; /* Error box spacing */
+  border-radius: 10px; /* Error box roundness */
+  margin-bottom: 20px;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+/* Remove default list style from errors */
+.error-message ul {
+  list-style: none;
+  padding: 0;
+}
+
+/* Each error message */
+.error-message li {
+  padding-left: 16px;
+  position: relative;
+}
+
+/* Add a bullet before each error */
+.error-message li::before {
+  content: "•";
+  position: absolute;
+  left: 0;
+  font-weight: 700;
+}
+
+/* Space between multiple errors */
+.error-message li + li {
+  margin-top: 4px;
+}
+
+
+/* .form-card = main white box containing the form */
+.form-card {
+  position: relative;
+  background: white; /* Form background */
+  border: 1px solid #eee0d3; /* Form border */
+  border-radius: 16px; /* Form roundness */
+  padding: 32px 30px 28px; /* Space inside form */
+  overflow: hidden;
+}
+
+/* .form-card-accent = colored line at top of form */
+.form-card-accent {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 5px; /* Line thickness */
+  background: linear-gradient(90deg, #964B00, #d4a017); /* Line colors */
+}
+
+
+/* .input-group = each input section */
+.input-group {
+  position: relative;
+  margin-bottom: 26px; /* Space between fields */
+}
+
+/* input and textarea = actual form fields */
+.input-group input,
+.input-group textarea {
+  width: 100%; /* Make fields full width */
+  padding: 14px 16px; /* Field size */
+  font-size: 14px; /* Text size */
+  border: 1.5px solid #eee0d3; /* Field border */
+  border-radius: 10px; /* Field roundness */
+  background: #faf5f0; /* Field background */
+  color: #3a2417; /* Typed text color */
+  font-family: 'Poppins', sans-serif;
+  outline: none;
+  transition: border-color 0.2s ease;
+  resize: vertical;
+}
+
+/* Change field border when user clicks inside */
+.input-group input:focus,
+.input-group textarea:focus {
+  border-color: #964B00; /* Focus border color */
+}
+
+
+/* label = Group Name and Description labels */
+.input-group label {
+  position: absolute;
+  top: 14px;
+  left: 16px;
+  font-size: 14px; /* Label size */
+  color: #8a7266; /* Label color */
+  pointer-events: none;
+  background: #faf5f0;
+  padding: 0 4px;
+  transition: 0.2s ease all;
+}
+
+/* Move label upward when field is selected or filled */
+.input-group input:focus ~ label,
+.input-group input:not(:placeholder-shown) ~ label,
+.input-group textarea:focus ~ label,
+.input-group textarea:not(:placeholder-shown) ~ label {
+  top: -9px;
+  left: 12px;
+  font-size: 11px; /* Small label size */
+  font-weight: 600;
+  color: #964B00; /* Active label color */
+}
+
+
+/* .field-hint = example text below Group Name */
+.field-hint {
+  display: block;
+  margin-top: 6px;
+  font-size: 12px; /* Hint text size */
+  color: #a1907f; /* Hint text color */
+}
+
+
+/* .char-counter = 0/300 text */
+.char-counter {
+  display: block;
+  margin-top: 6px;
+  font-size: 12px; /* Counter size */
+  color: #a1907f; /* Counter color */
+  text-align: right;
+}
+
+
+/* .form-meta = information box below the fields */
+.form-meta {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px; /* Space between icon and text */
+  background: #faf5f0; /* Info box background */
+  border: 1px solid #eee0d3; /* Info box border */
+  border-radius: 10px; /* Info box roundness */
+  padding: 12px 14px; /* Info box spacing */
+  margin-bottom: 22px;
+}
+
+
+/* .meta-icon = small "i" icon */
+.meta-icon {
+  flex-shrink: 0;
+  width: 20px; /* Icon width */
+  height: 20px; /* Icon height */
+  border-radius: 50%; /* Makes icon circular */
+  background: #964B00; /* Icon background */
+  color: white; /* Icon color */
+  font-size: 12px;
+  font-weight: 700;
+  font-style: italic;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+
+/* Text inside the information box */
+.form-meta p {
+  font-size: 12.5px; /* Text size */
+  color: #6b4a35; /* Text color */
+  line-height: 1.5;
+}
+
+
+/* Mobile view = changes layout on smaller screens */
+@media (max-width: 750px) {
+
+  /* Smaller header padding */
+  header {
+    padding: 14px 20px;
+  }
+
+  /* Smaller menu spacing */
+  header nav {
+    gap: 2px;
+  }
+
+  /* Smaller menu links */
+  header nav a {
+    padding: 6px 10px;
+    font-size: 12px;
+  }
+
+  /* Put title and Back button one below another */
+  .page-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  /* Reduce form spacing on mobile */
+  .form-card {
+    padding: 26px 20px 22px;
+  }
+}
+
