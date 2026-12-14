@@ -209,6 +209,7 @@ unset($_SESSION['flash']);
                     We use Google Sign-In to keep your account secure — no separate
                     password to remember or lose.
                 </p>
+                <p class="signin-note"><a href="privacy.php" style="color: inherit;">Privacy Policy</a></p>
 
             </div>
         </div>
