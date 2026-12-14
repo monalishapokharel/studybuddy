@@ -39,7 +39,7 @@ PHP · MySQL / MariaDB · JavaScript · HTML/CSS · Apache (XAMPP) · Google API
 
 1. Clone into `htdocs/login`:
    ```
-   git clone https://github.com/dushydushh/studybuddy.git login
+   git clone https://github.com/monalishapokharel/studybuddy.git login
    ```
 2. In phpMyAdmin create a database called `login`, then import `database/schema.sql`, and optionally `database/demo_data.sql`.
 3. Copy `config.example.php` to `config.php` and add your Google OAuth Client ID and Secret.
@@ -55,7 +55,7 @@ See **[DEPLOY.md](DEPLOY.md)** for free hosting (InfinityFree) or Google Cloud R
 ## Author
 
 **Monalisha Pokharel**, Full Stack Developer
-[monalisapokharel60@gmail.com](mailto:monalisapokharel60@gmail.com) · [github.com/dushydushh](https://github.com/dushydushh)
+[monalisapokharel60@gmail.com](mailto:monalisapokharel60@gmail.com) · [github.com/monalishapokharel](https://github.com/monalishapokharel)
 
 ## Hosting note
 

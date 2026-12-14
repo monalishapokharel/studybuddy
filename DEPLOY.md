@@ -76,7 +76,7 @@ gcloud sql instances create studybuddy-db --database-version=MYSQL_8_0 \
 gcloud sql databases create login --instance=studybuddy-db
 gcloud sql users create studybuddy --instance=studybuddy-db --password=CHOOSE_A_STRONG_PASSWORD
 
-git clone https://github.com/dushydushh/studybuddy.git && cd studybuddy
+git clone https://github.com/monalishapokharel/studybuddy.git && cd studybuddy
 gcloud sql connect studybuddy-db --user=studybuddy --database=login < database/schema.sql
 gcloud sql connect studybuddy-db --user=studybuddy --database=login < database/demo_data.sql   # optional
 ```
