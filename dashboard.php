@@ -217,8 +217,8 @@ $stmt->close();
     <!-- This is my CSS file for styling the dashboard. -->
     <link rel="stylesheet" href="dashboard.css?v=2" />
 
-    <link rel="stylesheet" href="theme.css?v=1">
-    <link rel="stylesheet" href="mobile.css?v=5">
+    <link rel="stylesheet" href="theme.css?v=2">
+    <link rel="stylesheet" href="mobile.css?v=7">
 </head>
 
 

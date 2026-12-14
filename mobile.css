@@ -152,3 +152,112 @@ img { max-width: 100%; }
   .chat-app .chat-box { flex: 1 1 auto; min-height: 0; padding: 14px 12px !important; }
   .chat-app .message-row { max-width: 88% !important; }
 }
+
+
+/* ================= Phone polish (v2) ================= */
+@media (max-width: 760px) {
+  /* Tab bar: icon + small label, like a phone app */
+  header nav a {
+    flex-direction: column !important;
+    gap: 3px;
+    font-size: 11px !important;
+    font-weight: 600 !important;
+    min-height: 54px;
+    padding: 6px 2px !important;
+    border-radius: 16px !important;
+    color: #8A7464 !important;
+    background: transparent !important;
+    letter-spacing: 0;
+  }
+  header nav a::before {
+    content: "";
+    width: 24px; height: 24px;
+    background-color: currentColor;
+    -webkit-mask: var(--ico) center / 22px 22px no-repeat;
+            mask: var(--ico) center / 22px 22px no-repeat;
+  }
+  header nav a.active { color: var(--sb-brand) !important; background: var(--sb-brand-soft) !important; }
+  header nav a[href*="dashboard"]  { --ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z'/%3E%3C/svg%3E"); }
+  header nav a[href*="my_groups"]  { --ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='9' cy='8' r='3.5'/%3E%3Cpath d='M2.5 20c.8-3.6 3.4-5.6 6.5-5.6s5.7 2 6.5 5.6'/%3E%3Ccircle cx='17' cy='9' r='2.8'/%3E%3Cpath d='M16.5 14.5c2.6.2 4.3 2 5 5'/%3E%3C/svg%3E"); }
+  header nav a[href*="join_groups"] { --ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-3.5-3.5'/%3E%3C/svg%3E"); }
+  header nav a[href*="profile"]    { --ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='8' r='4'/%3E%3Cpath d='M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6'/%3E%3C/svg%3E"); }
+  header nav a[href*="logout"]     { --ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4'/%3E%3Cpath d='m16 17 5-5-5-5M21 12H9'/%3E%3C/svg%3E"); }
+
+  /* Dashboard welcome: compact card instead of half a screen */
+  .welcome-banner {
+    display: grid !important;
+    grid-template-columns: 56px 1fr;
+    align-items: center;
+    gap: 6px 14px !important;
+    text-align: left !important;
+    padding: 18px !important;
+    border-radius: 22px !important;
+  }
+  .welcome-banner .avatar-wrap { grid-row: span 1; margin: 0 !important; }
+  .welcome-banner .welcome-avatar { width: 56px !important; height: 56px !important; }
+  .welcome-banner h1, .welcome-banner h2 { font-size: 19px !important; margin: 0 !important; line-height: 1.25 !important; }
+  .welcome-banner p { font-size: 13.5px !important; margin: 2px 0 0 !important; opacity: .9; }
+  .welcome-banner .welcome-cta { grid-column: 1 / -1; justify-self: stretch; text-align: center; margin-top: 8px !important; }
+
+  /* Section titles and buttons a little calmer */
+  .page-header h2 { font-size: 24px !important; }
+  .page-header .btn-primary { min-height: 46px; }
+
+  /* Group cards: icon beside the title */
+  .group-box { padding: 18px !important; display: grid !important; grid-template-columns: 46px 1fr; column-gap: 14px; align-items: start; }
+  .group-box > *:not(.group-icon) { grid-column: 2; }
+  .group-box .group-icon { grid-row: 1 / span 3; margin: 0 !important; }
+  .group-box h3 { margin-top: 0 !important; font-size: 17px !important; }
+
+  /* ---------- Chat ---------- */
+  .chat-app .sidebar { padding: 10px 12px 12px !important; gap: 10px; box-shadow: 0 4px 14px -10px rgba(60,30,5,.35); z-index: 5; }
+  .chat-app .back-icon { width: 38px !important; height: 38px !important; min-width: 38px; font-size: 18px !important; }
+  .chat-app .group-meta { gap: 6px !important; }
+  .chat-app .action-row { display: grid !important; grid-template-columns: 1fr 1fr; }
+  .chat-app .action-btn { min-height: 38px !important; padding: 6px 10px !important; font-size: 13px !important; box-shadow: none !important; }
+  .chat-app .action-btn:last-child { background: var(--sb-brand-soft) !important; color: var(--sb-brand) !important; }
+
+  /* Paperclip + message + send on one row */
+  .chat-app .composer-row {
+    display: flex !important;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 10px calc(10px + env(safe-area-inset-bottom)) !important;
+    background: #fff;
+    border-top: 1px solid var(--sb-line);
+  }
+  .chat-app .upload-bar {
+    display: contents !important;
+  }
+  .chat-app .upload-bar .upload-btn,
+  .chat-app .upload-bar .file-name-preview,
+  .chat-app .composer-avatar { display: none !important; }
+  .chat-app .file-label {
+    width: 44px; height: 44px; min-width: 44px;
+    display: grid !important; place-items: center;
+    border-radius: 50% !important;
+    background: var(--sb-brand-soft) !important;
+    font-size: 19px; cursor: pointer;
+  }
+  .chat-app .composer {
+    flex: 1; display: flex !important; gap: 8px; align-items: center;
+    padding: 0 !important; border: 0 !important; background: transparent !important; min-width: 0;
+  }
+  .chat-app .composer input[type="text"] { flex: 1; min-width: 0; min-height: 44px !important; font-size: 16px !important; }
+  .chat-app .send-btn { min-height: 44px !important; padding: 0 18px !important; }
+  .chat-app .msg-avatar { width: 30px !important; height: 30px !important; }
+}
+@media (max-width: 760px) {
+  .group-box > a, .group-box > form, .group-box .btn-primary, .group-box .group-actions { justify-self: start; width: auto !important; }
+}
+/* Nicer file picker button everywhere */
+input[type="file"]::file-selector-button {
+  font: 600 13px 'Poppins', sans-serif;
+  color: var(--sb-brand, #9A4A06);
+  background: var(--sb-brand-soft, #FBEEE2);
+  border: 0;
+  border-radius: 999px;
+  padding: 8px 14px;
+  margin-right: 10px;
+  cursor: pointer;
+}

@@ -44,8 +44,8 @@ unset($_SESSION['flash']);
 
     <!-- This is my own CSS file where I designed the login page. -->
     <link rel="stylesheet" href="login.css?v=6">
-    <link rel="stylesheet" href="theme.css?v=1">
-    <link rel="stylesheet" href="mobile.css?v=5">
+    <link rel="stylesheet" href="theme.css?v=2">
+    <link rel="stylesheet" href="mobile.css?v=7">
 </head>
 
 <body>

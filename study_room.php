@@ -75,8 +75,8 @@ $siteBaseUrl = $protocol . '://' . $_SERVER['HTTP_HOST'] . $scriptDir . '/';
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
   <script src="https://8x8.vc/vpaas-magic-cookie-b305ca886a8e4ab5aeb08d844fb08cf8/external_api.js"></script>
-    <link rel="stylesheet" href="theme.css?v=1">
-    <link rel="stylesheet" href="mobile.css?v=5">
+    <link rel="stylesheet" href="theme.css?v=2">
+    <link rel="stylesheet" href="mobile.css?v=7">
 </head>
 <body>
 
@@ -160,6 +160,7 @@ $siteBaseUrl = $protocol . '://' . $_SERVER['HTTP_HOST'] . $scriptDir . '/';
   <main class="chat-main">
     <div id="chat-box" class="chat-box"></div>
 
+    <div class="composer-row">
     <form id="uploadForm" enctype="multipart/form-data" class="upload-bar">
       <label class="file-label" title="Attach a file">
         📎
@@ -176,6 +177,7 @@ $siteBaseUrl = $protocol . '://' . $_SERVER['HTTP_HOST'] . $scriptDir . '/';
      onerror="this.onerror=null;this.src='data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 120 120%27%3E%3Ccircle cx=%2760%27 cy=%2760%27 r=%2760%27 fill=%27%23e8ddd0%27/%3E%3Ccircle cx=%2760%27 cy=%2745%27 r=%2722%27 fill=%27%23b8a191%27/%3E%3Cpath d=%27M20 106c5-25 30-38 40-38s35 13 40 38%27 fill=%27%23b8a191%27/%3E%3C/svg%3E';">
       <input type="text" id="message" placeholder="Type a message..." autocomplete="off" />
       <button onclick="sendMessage()" class="send-btn">Send</button>
+    </div>
     </div>
   </main>
 
@@ -239,6 +241,8 @@ const siteBaseUrl = <?= json_encode($siteBaseUrl) ?>;
 let inviteCode = <?= json_encode($groupInfo['invite_code'] ?? '') ?>;
 const chatBox = document.getElementById("chat-box");
 
+const DEFAULT_AVATAR = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Ccircle cx='60' cy='60' r='60' fill='%23e8ddd0'/%3E%3Ccircle cx='60' cy='45' r='22' fill='%23b8a191'/%3E%3Cpath d='M20 106c5-25 30-38 40-38s35 13 40 38' fill='%23b8a191'/%3E%3C/svg%3E";
+
 function escapeHtml(str) {
   const div = document.createElement('div');
   div.textContent = str;
@@ -285,7 +289,7 @@ function fetchMessages() {
         row.className = `message-row ${isOwn ? 'own' : 'other'}`;
 
         const avatarHtml = !isOwn && !groupedWithPrevious
-          ? `<img src="${escapeHtml(msg.avatar)}" class="msg-avatar" alt="${escapeHtml(fullName)}">`
+          ? `<img src="${escapeHtml(msg.avatar || DEFAULT_AVATAR)}" class="msg-avatar" alt="" onerror="this.onerror=null;this.src=DEFAULT_AVATAR">`
           : `<div class="msg-avatar-spacer"></div>`;
 
         const nameHtml = !isOwn && !groupedWithPrevious
@@ -341,6 +345,9 @@ const fileInput = document.querySelector('#uploadForm input[type="file"]');
 const fileNamePreview = document.querySelector('.file-name-preview');
 
 fileInput.addEventListener('change', function () {
+  if (this.files.length && window.matchMedia('(max-width: 760px)').matches) {
+    setTimeout(() => document.getElementById('uploadForm').requestSubmit(), 0);
+  }
   fileNamePreview.textContent = this.files.length ? this.files[0].name : '';
 });
 

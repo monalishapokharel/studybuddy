@@ -152,8 +152,8 @@ $con->close();
     <!-- Connect this page to its CSS file. -->
     <link rel="stylesheet" href="create_group.css?v=1">
 
-    <link rel="stylesheet" href="theme.css?v=1">
-    <link rel="stylesheet" href="mobile.css?v=5">
+    <link rel="stylesheet" href="theme.css?v=2">
+    <link rel="stylesheet" href="mobile.css?v=7">
 </head>
 
 <body>

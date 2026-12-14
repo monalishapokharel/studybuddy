@@ -260,3 +260,6 @@ input:focus, textarea:focus, select:focus {
 
 /* Inline icons that replaced the Font Awesome download */
 .sb-ico { width: 1.1em; height: 1.1em; vertical-align: -0.15em; display: inline-block; }
+
+/* Laptop keeps the old stacking for the chat input area */
+.composer-row { display: contents; }
