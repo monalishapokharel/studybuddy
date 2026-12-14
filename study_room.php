@@ -71,9 +71,12 @@ $siteBaseUrl = $protocol . '://' . $_SERVER['HTTP_HOST'] . $scriptDir . '/';
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title><?= htmlspecialchars($groupInfo['group_name']) ?> - Group Chat</title>
   <link rel="stylesheet" href="study_room.css?v=4" />
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
   <script src="https://8x8.vc/vpaas-magic-cookie-b305ca886a8e4ab5aeb08d844fb08cf8/external_api.js"></script>
-    <link rel="stylesheet" href="mobile.css?v=1">
+    <link rel="stylesheet" href="theme.css?v=1">
+    <link rel="stylesheet" href="mobile.css?v=5">
 </head>
 <body>
 
@@ -523,7 +526,9 @@ function closeFilesPanel() {
   document.getElementById('files-modal').style.display = 'none';
 }
 
-setInterval(fetchMessages, 3000);
+// Check for new messages every 4 seconds, but only while this tab is visible
+setInterval(() => { if (!document.hidden) fetchMessages(); }, 4000);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) fetchMessages(); });
 fetchMessages();
 </script>
 

@@ -150,9 +150,12 @@ if ($search === '' && !empty($recommendedIds)) {
 <head>
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Join Groups - StudyBuddy</title>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="join_groups.css?v=7">
-    <link rel="stylesheet" href="mobile.css?v=1">
+    <link rel="stylesheet" href="theme.css?v=1">
+    <link rel="stylesheet" href="mobile.css?v=5">
 </head>
 <body>
 
@@ -210,7 +213,7 @@ if ($search === '' && !empty($recommendedIds)) {
                 <?php foreach ($recommended as $group): ?>
                     <div class="group-box recommended">
                         <span class="match-badge">★ Match</span>
-                        <div class="group-icon"><?= strtoupper(substr($group['group_name'], 0, 50)) ?></div>
+                        <div class="group-icon"><?= htmlspecialchars(mb_strtoupper(mb_substr($group['group_name'], 0, 1))) ?></div>
                         <h3><?= htmlspecialchars($group['group_name']) ?></h3>
                         <p class="group-desc"><?= htmlspecialchars($group['description'] ?: 'No description') ?></p>
                         <p class="group-creator">Created by <?= htmlspecialchars($group['first_name'] . ' ' . $group['last_name']) ?></p>
@@ -230,7 +233,7 @@ if ($search === '' && !empty($recommendedIds)) {
         <div class="groups-grid">
             <?php foreach ($allGroups as $group): ?>
                 <div class="group-box">
-                    <div class="group-icon"><?= strtoupper(substr($group['group_name'], 0, 50)) ?></div>
+                    <div class="group-icon"><?= htmlspecialchars(mb_strtoupper(mb_substr($group['group_name'], 0, 1))) ?></div>
                     <h3><?= htmlspecialchars($group['group_name']) ?></h3>
                     <p class="group-desc"><?= htmlspecialchars($group['description'] ?: 'No description') ?></p>
                     <p class="group-creator">Created by <?= htmlspecialchars($group['first_name'] . ' ' . $group['last_name']) ?></p>

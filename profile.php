@@ -203,12 +203,25 @@ $avatar = !empty($user['avatar'])
 
     <link rel="stylesheet" href="profile.css?v=6">
 
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
-        rel="stylesheet">
-    <link rel="stylesheet" href="mobile.css?v=1">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="theme.css?v=1">
+    <link rel="stylesheet" href="mobile.css?v=5">
 </head>
 
-<body>
+<body class="has-topbar">
+
+<header>
+    <div class="logo">STUDYBUDDY</div>
+    <nav>
+        <a href="dashboard.php">Dashboard</a>
+        <a href="my_groups.php">My Groups</a>
+        <a href="join_groups.php">Join Groups</a>
+        <a href="profile.php" class="active">Profile</a>
+        <a href="logout.php">Logout</a>
+    </nav>
+</header>
 
 <div class="container">
 

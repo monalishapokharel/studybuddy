@@ -169,13 +169,15 @@ $stmt->close();
     <title>My Groups - StudyBuddy</title>
 
     <!-- Import Poppins font -->
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
-          rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
 
     <!-- Connect the CSS file -->
     <link rel="stylesheet" href="my_groups.css?v=2">
 
-    <link rel="stylesheet" href="mobile.css?v=1">
+    <link rel="stylesheet" href="theme.css?v=1">
+    <link rel="stylesheet" href="mobile.css?v=5">
 </head>
 
 <body>

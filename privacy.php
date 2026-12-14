@@ -4,7 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Privacy Policy - StudyBuddy</title>
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
   body { margin: 0; font-family: 'Poppins', sans-serif; background: #FAF5F0; color: #2B2118; line-height: 1.7; }
   main { max-width: 760px; margin: 0 auto; padding: 48px 24px 64px; }
@@ -13,7 +15,8 @@
   .muted { color: #6B5B4D; font-size: 0.95rem; }
   a { color: #964B00; }
 </style>
-    <link rel="stylesheet" href="mobile.css?v=1">
+    <link rel="stylesheet" href="theme.css?v=1">
+    <link rel="stylesheet" href="mobile.css?v=5">
 </head>
 <body>
 <main>

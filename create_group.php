@@ -145,13 +145,15 @@ $con->close();
     <title>Create Group - StudyBuddy</title>
 
     <!-- Import Poppins font. -->
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
-          rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
 
     <!-- Connect this page to its CSS file. -->
     <link rel="stylesheet" href="create_group.css?v=1">
 
-    <link rel="stylesheet" href="mobile.css?v=1">
+    <link rel="stylesheet" href="theme.css?v=1">
+    <link rel="stylesheet" href="mobile.css?v=5">
 </head>
 
 <body>
@@ -169,7 +171,7 @@ $con->close();
         <a href="my_groups.php">My Groups</a>
 
         <!-- This page is marked as active. -->
-        <a class="active" href="join_groups.php">Join Groups</a>
+        <a href="join_groups.php">Join Groups</a>
 
         <a href="profile.php">Profile</a>
         <a href="logout.php">Logout</a>
