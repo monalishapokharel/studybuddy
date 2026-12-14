@@ -73,6 +73,7 @@ $siteBaseUrl = $protocol . '://' . $_SERVER['HTTP_HOST'] . $scriptDir . '/';
   <link rel="stylesheet" href="study_room.css?v=4" />
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <script src="https://8x8.vc/vpaas-magic-cookie-b305ca886a8e4ab5aeb08d844fb08cf8/external_api.js"></script>
+    <link rel="stylesheet" href="mobile.css?v=1">
 </head>
 <body>
 
@@ -89,6 +90,7 @@ $siteBaseUrl = $protocol . '://' . $_SERVER['HTTP_HOST'] . $scriptDir . '/';
           <span class="privacy-chip"><?= ucfirst($groupInfo['privacy']) ?></span>
         </div>
       </div>
+      <button class="members-toggle" type="button" onclick="document.body.classList.toggle('show-members')" aria-label="Show members">👥 <?= count($members) ?></button>
       <?php if ($isAdmin): ?>
         <button class="settings-gear-btn" onclick="openSettingsModal()" title="Group Settings">⚙</button>
       <?php endif; ?>
@@ -144,11 +146,11 @@ $siteBaseUrl = $protocol . '://' . $_SERVER['HTTP_HOST'] . $scriptDir . '/';
           </div>
         <?php endforeach; ?>
       </div>
-    </div>
 
-    <?php if (!$isCreator): ?>
-      <button class="leave-btn" onclick="leaveGroup()">🚪 Leave Group</button>
-    <?php endif; ?>
+      <?php if (!$isCreator): ?>
+        <button class="leave-btn" onclick="leaveGroup()">🚪 Leave Group</button>
+      <?php endif; ?>
+    </div>
   </aside>
 
   <!-- MAIN CHAT -->
@@ -525,5 +527,12 @@ setInterval(fetchMessages, 3000);
 fetchMessages();
 </script>
 
+<script>
+document.addEventListener('click', function (e) {
+  if (!document.body.classList.contains('show-members')) return;
+  if (e.target.closest('.members-section') || e.target.closest('.members-toggle')) return;
+  document.body.classList.remove('show-members');
+});
+</script>
 </body>
 </html>

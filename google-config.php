@@ -1,4 +1,3 @@
-
 <?php
 
 // I load the Composer libraries that my project needs.

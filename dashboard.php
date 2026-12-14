@@ -1,4 +1,3 @@
-
 <?php
 
 // I start the session because I need to know which user is currently logged in.
@@ -195,9 +194,7 @@ $recentActivity = $stmt->get_result()->fetch_all(MYSQLI_ASSOC);
 $stmt->close();
 
 ?>
-```
 
-```html
 <!DOCTYPE html>
 <html lang="en">
 
@@ -219,6 +216,7 @@ $stmt->close();
     <!-- This is my CSS file for styling the dashboard. -->
     <link rel="stylesheet" href="dashboard.css?v=2" />
 
+    <link rel="stylesheet" href="mobile.css?v=1">
 </head>
 
 

@@ -1,4 +1,3 @@
-```php
 <?php
 
 session_start();
@@ -164,6 +163,7 @@ $stmt->close();
 <html>
 
 <head>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
 
     <!-- Page title -->
     <title>My Groups - StudyBuddy</title>
@@ -175,6 +175,7 @@ $stmt->close();
     <!-- Connect the CSS file -->
     <link rel="stylesheet" href="my_groups.css?v=2">
 
+    <link rel="stylesheet" href="mobile.css?v=1">
 </head>
 
 <body>
@@ -383,4 +384,3 @@ $stmt->close();
 
 </body>
 </html>
-```

@@ -1,4 +1,3 @@
-
 <?php
 
 // Start the session so we can identify the logged-in user.

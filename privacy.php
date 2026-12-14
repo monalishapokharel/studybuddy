@@ -13,6 +13,7 @@
   .muted { color: #6B5B4D; font-size: 0.95rem; }
   a { color: #964B00; }
 </style>
+    <link rel="stylesheet" href="mobile.css?v=1">
 </head>
 <body>
 <main>

@@ -1,4 +1,3 @@
-```php
 <?php
 
 // Start the session so we know which user is creating the group.
@@ -140,6 +139,7 @@ $con->close();
 <html>
 
 <head>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
 
     <!-- Page title shown in the browser tab. -->
     <title>Create Group - StudyBuddy</title>
@@ -151,6 +151,7 @@ $con->close();
     <!-- Connect this page to its CSS file. -->
     <link rel="stylesheet" href="create_group.css?v=1">
 
+    <link rel="stylesheet" href="mobile.css?v=1">
 </head>
 
 <body>
@@ -341,4 +342,3 @@ $con->close();
 
 </body>
 </html>
-```

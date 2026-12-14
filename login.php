@@ -1,4 +1,3 @@
-
 <?php
 
 // I start the session here because I need to keep information about the
@@ -47,6 +46,7 @@ unset($_SESSION['flash']);
 
     <!-- This is my own CSS file where I designed the login page. -->
     <link rel="stylesheet" href="login.css?v=6">
+    <link rel="stylesheet" href="mobile.css?v=1">
 </head>
 
 <body>
