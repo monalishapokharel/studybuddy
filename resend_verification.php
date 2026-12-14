@@ -79,7 +79,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['resend'])) {
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css?v=3">
     <link rel="stylesheet" href="theme.css?v=2">
-    <link rel="stylesheet" href="mobile.css?v=7">
+    <link rel="stylesheet" href="mobile.css?v=9">
 </head>
 <body>
 

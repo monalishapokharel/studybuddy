@@ -153,7 +153,7 @@ $con->close();
     <link rel="stylesheet" href="create_group.css?v=1">
 
     <link rel="stylesheet" href="theme.css?v=2">
-    <link rel="stylesheet" href="mobile.css?v=7">
+    <link rel="stylesheet" href="mobile.css?v=9">
 </head>
 
 <body>

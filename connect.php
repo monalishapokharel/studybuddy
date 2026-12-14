@@ -20,5 +20,9 @@ if ($conn->connect_error) {
 }
 $conn->set_charset('utf8mb4');
 
+// Work in UTC everywhere; each visitor's browser shows times in their own timezone.
+$conn->query("SET time_zone = '+00:00'");
+date_default_timezone_set('UTC');
+
 // Some pages use $con, others $conn: both point to the same connection.
 $con = $conn;

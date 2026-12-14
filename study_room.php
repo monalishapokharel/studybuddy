@@ -76,7 +76,7 @@ $siteBaseUrl = $protocol . '://' . $_SERVER['HTTP_HOST'] . $scriptDir . '/';
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
   <script src="https://8x8.vc/vpaas-magic-cookie-b305ca886a8e4ab5aeb08d844fb08cf8/external_api.js"></script>
     <link rel="stylesheet" href="theme.css?v=2">
-    <link rel="stylesheet" href="mobile.css?v=7">
+    <link rel="stylesheet" href="mobile.css?v=9">
 </head>
 <body>
 
@@ -262,9 +262,17 @@ function fileBubble(message) {
   return `<a href="${escapeHtml(m[1])}" target="_blank" rel="noopener">📎 ${escapeHtml(tmp.value)}</a>`;
 }
 
+// Times come from the server in UTC; show them in the viewer's own timezone.
 function timeAgo(dateStr) {
-  const date = new Date(dateStr.replace(' ', 'T'));
-  return date.toLocaleString([], { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' });
+  const date = new Date(String(dateStr).replace(' ', 'T') + 'Z');
+  if (isNaN(date)) return '';
+  const time = date.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
+  const today = new Date();
+  const yesterday = new Date(); yesterday.setDate(today.getDate() - 1);
+  if (date.toDateString() === today.toDateString()) return 'Today, ' + time;
+  if (date.toDateString() === yesterday.toDateString()) return 'Yesterday, ' + time;
+  const sameYear = date.getFullYear() === today.getFullYear();
+  return date.toLocaleDateString([], sameYear ? { month: 'short', day: 'numeric' } : { month: 'short', day: 'numeric', year: 'numeric' }) + ', ' + time;
 }
 
 let lastRenderedCount = 0;

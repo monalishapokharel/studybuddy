@@ -218,7 +218,7 @@ $stmt->close();
     <link rel="stylesheet" href="dashboard.css?v=2" />
 
     <link rel="stylesheet" href="theme.css?v=2">
-    <link rel="stylesheet" href="mobile.css?v=7">
+    <link rel="stylesheet" href="mobile.css?v=9">
 </head>
 
 
